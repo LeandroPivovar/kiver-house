@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Residência Kiver · Modelo 3D mobiliado</title>
+  <meta name="description" content="Modelo 3D completo e mobiliado da Residência Kiver: gire, aproxime, separe os pavimentos e baixe em GLB ou Sweet Home 3D.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="modelo.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="view" aria-label="Modelo 3D da Residência Kiver"></canvas>
+
+  <header class="top">
+    <a class="brand" href="./" title="Voltar ao site"><small>Residência</small>Kiver</a>
+    <div class="title">
+      <p class="eyebrow">Modelo 3D mobiliado</p>
+      <h1>A casa inteira, <em>peça por peça.</em></h1>
+    </div>
+  </header>
+
+  <aside class="panel" aria-label="Controles do modelo">
+    <div class="seg" role="group" aria-label="Pavimentos">
+      <button data-floor="completo" class="on">Completo</button>
+      <button data-floor="superior">Sem cobertura</button>
+      <button data-floor="terreo">Térreo</button>
+    </div>
+    <div class="seg" role="group" aria-label="Entorno">
+      <button id="btnSite" class="on" aria-pressed="true">Quintal e rua</button>
+      <button id="btnSpin" class="on" aria-pressed="true">Girar</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Arquivo</dt><dd id="fSize">—</dd></div>
+      <div><dt>Triângulos</dt><dd id="fTris">—</dd></div>
+      <div><dt>Objetos</dt><dd id="fObjs">—</dd></div>
+    </dl>
+    <div class="dl">
+      <a class="btn brass" href="assets/modelo/residencia-kiver.glb" download>Baixar .glb</a>
+      <a class="btn line" href="assets/modelo/Residencia_Kiver.sh3d" download>Sweet Home 3D (.sh3d)</a>
+      <a class="btn line" href="experiencia.html">Entrar na experiência 3D →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Arraste para girar · role para aproximar · clique com o botão direito e arraste para mover</p>
+
+  <div class="loading" id="loading">
+    <p>Carregando o modelo</p>
+    <div class="bar"><span id="bar"></span></div>
+  </div>
+
+  <script type="module" src="js/modelo.js"></script>
+</body>
+</html>

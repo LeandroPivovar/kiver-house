@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Residência Kiver · Experiência 3D</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <a class="brand" href="./" target="_top" title="Voltar ao site">
+    <small>Residência</small>
+    <h1>Kiver</h1>
+    <p>Experiência 3D · estudo da planta</p>
+  </a>
+
+  <nav class="bar" aria-label="Controles">
+    <div class="seg" role="group" aria-label="Luz">
+      <button data-light="day" class="on">Dia</button>
+      <button data-light="night">Noite</button>
+    </div>
+    <div class="seg" role="group" aria-label="Pavimentos">
+      <button data-floor="completo" class="on">Casa</button>
+      <button data-floor="terreo">Térreo</button>
+      <button data-floor="superior">Superior</button>
+    </div>
+    <div class="seg">
+      <button id="rooms-btn">Ambientes</button>
+      <button id="walk">360°</button>
+      <button id="tour" class="accent">Um dia na casa</button>
+    </div>
+  </nav>
+  <div id="rooms" class="rooms"></div>
+
+  <aside id="panel" class="panel" aria-live="polite">
+    <button id="p-close" class="x" aria-label="Fechar">×</button>
+    <small id="p-tag"></small>
+    <h2 id="p-name"></h2>
+    <p id="p-lead" class="lead"></p>
+    <ul id="p-items"></ul>
+    <div id="p-palette" class="palette"></div>
+    <button id="p-walk" class="accent wide">Ver em 360°</button>
+  </aside>
+
+  <section id="caption" class="caption">
+    <div class="c-head"><span id="c-time"></span><h3 id="c-title"></h3></div>
+    <p id="c-text"></p>
+    <div class="c-ctl">
+      <button id="c-prev" aria-label="Anterior">‹</button>
+      <div id="dots"></div>
+      <button id="c-next" aria-label="Próxima">›</button>
+      <button id="c-play">Pausar</button>
+      <button id="c-stop">Sair do tour</button>
+    </div>
+  </section>
+
+  <div class="walkui">
+    <div class="w-top">
+      <button id="w-prev" aria-label="Ambiente anterior">‹</button>
+      <b id="w-name"></b>
+      <button id="w-next" aria-label="Próximo ambiente">›</button>
+      <button id="w-gyro" hidden>Girar com o celular</button>
+      <button id="w-exit" class="accent">Voltar à maquete</button>
+    </div>
+    <p id="w-hint" class="w-hint">Arraste para girar · role para aproximar · <kbd>Esc</kbd> sai</p>
+  </div>
+
+  <div id="help" class="help">
+    <p>Arraste para girar, role para aproximar, botão direito para deslocar. Toque nos números para abrir cada ambiente.</p>
+    <button id="help-close" aria-label="Fechar dica">Entendi</button>
+  </div>
+
+  <footer class="note">Estudo volumétrico baseado na planta do Walk-through (14ª passada, dez/2026). Medidas aproximadas; mobiliário é proposta.</footer>
+
+  <div id="veil" class="veil"></div>
+  <div id="loading" class="loading"><div><h1>Kiver</h1><p>Carregando…</p></div></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Residência Kiver · Projeto e experiência 3D</title>
+  <meta name="description" content="Residência Kiver: uma casa de vidro de oito metros de frente, com terraço gramado. Explore o projeto em 3D, de dia e à noite.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14120f">
+  <meta property="og:title" content="Residência Kiver · Experiência 3D">
+  <meta property="og:description" content="Uma casa de vidro que acende ao anoitecer. Explore o projeto em 3D.">
+  <meta property="og:image" content="assets/real/fachada.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/real/fachada.jpg">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="logo" href="#topo"><small>Residência</small>Kiver</a>
+    <nav aria-label="Seções">
+      <a href="#casa">A casa</a>
+      <a href="#dia">Um dia</a>
+      <a href="#ambientes">Ambientes</a>
+      <a href="#pavimentos">Pavimentos</a>
+      <a href="#materiais">Materiais</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-photo">
+        <img class="hero-img" src="assets/real/fachada.jpg" alt="Fachada da Residência Kiver: volume branco, parede de trepadeira, porta preta com linhas de latão e a caixa de luz com pássaros no terraço">
+        <div class="hero-shade"></div>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">Residência Kiver · Estudo de projeto · Dezembro 2026</p>
+        <h1>Uma casa que<br><em>acende ao anoitecer.</em></h1>
+        <p class="hero-lead">Oito metros de frente, três vãos e um gramado no céu. Explore o projeto em 3D, ambiente por ambiente, de dia e à noite.</p>
+        <div class="hero-cta">
+          <a class="btn btn-light btn-lg" href="#experiencia">Ver a casa em 3D</a>
+        </div>
+      </div>
+      <p class="hero-credit">Imagens ilustrativas do projeto</p>
+      <a class="scroll-hint" href="#casa" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- FAIXA ANIMADA DOS AMBIENTES -->
+    <section class="reel" aria-label="Imagens dos ambientes">
+      <div class="reel-track" id="reel"></div>
+    </section>
+
+    <!-- A CASA -->
+    <section class="intro wrap" id="casa">
+      <div class="intro-text reveal">
+        <p class="eyebrow dark">A casa</p>
+        <h2>Uma caixa de vidro entre dois verdes.</h2>
+        <p>À frente, um acesso em epóxi preto que vira espelho da casa acesa. Atrás, um quintal com ofurô, grill e jabuticabeira. No meio, um salão de pé-direito alto com parede cerâmica, fogo e cinema, uma ilha para receber e uma parede de livros com uma porta que ninguém encontra.</p>
+        <p>Em cima, um gramado de verdade no meio do céu: braseiro, pergolado com cinema ao ar livre e uma caixa de luz com um bando de pássaros recortado em cinco camadas.</p>
+      </div>
+      <dl class="stats reveal">
+        <div><dt>8,00 m</dt><dd>de frente, toda em vidro</dd></div>
+        <div><dt>3 vãos</dt><dd>3,70 · 3,00 · 5,00 m, do fundo à frente</dd></div>
+        <div><dt>+4,00</dt><dd>terraço gramado sobre a laje</dd></div>
+        <div><dt>38 m²</dt><dd>de grama no pavimento superior</dd></div>
+        <div><dt>3,20 m</dt><dd>de pé-direito no salão</dd></div>
+        <div><dt>12</dt><dd>ambientes para explorar em 3D</dd></div>
+      </dl>
+    </section>
+
+    <!-- EXPERIÊNCIA 3D -->
+    <section class="x3d" id="experiencia">
+      <div class="wrap x3d-grid">
+        <div class="x3d-text reveal">
+          <p class="eyebrow">Experiência 3D</p>
+          <h2>Entre na maquete.</h2>
+          <p>Gire a casa, abra os pavimentos e olhe em volta de cada ambiente como se já estivesse lá. Funciona no navegador, no computador e no celular.</p>
+          <ul class="features">
+            <li><b>Dia e noite</b><span>A luz de 2700 K acende, a tela do salão desce e a parede de arte vira lanterna.</span></li>
+            <li><b>Cortes por pavimento</b><span>Tire a laje e veja o térreo de cima, ou só o pavimento superior.</span></li>
+            <li><b>360° em cada ambiente</b><span>Fique no meio do cômodo e gire em volta. No celular, vire o aparelho: para ver tudo, dê a volta inteira com ele.</span></li>
+            <li><b>Tour guiado</b><span>Oito cenas, do carro entrando às 18:40 ao fogo no terraço no domingo.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="embed" id="embed">
+          <img src="assets/shots/maquete.jpg" alt="Maquete 3D da Residência Kiver vista de cima" loading="lazy">
+          <p class="embed-load">Carregando a casa em 3D…</p>
+        </div>
+        <p class="embed-tip">Arraste para girar · Ctrl + rolar (ou pinça) para aproximar · toque nos números para abrir cada ambiente</p>
+      </div>
+    </section>
+
+    <!-- UM DIA NA CASA -->
+    <section class="day" id="dia">
+      <div class="wrap section-head reveal">
+        <p class="eyebrow dark">Um dia na casa</p>
+        <h2>Das 18:40 de uma sexta ao domingo à noite.</h2>
+        <p>O roteiro do projeto, cena por cena.</p>
+      </div>
+      <div class="day-track" id="day-track"></div>
+      <div class="wrap day-ctl">
+        <button class="round" data-scroll="-1" aria-label="Anterior">‹</button>
+        <button class="round" data-scroll="1" aria-label="Próximo">›</button>
+      </div>
+    </section>
+
+    <!-- AMBIENTES -->
+    <section class="rooms wrap" id="ambientes">
+      <div class="section-head reveal">
+        <p class="eyebrow dark">Ambientes</p>
+        <h2>Doze lugares, um projeto.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar ambientes">
+        <button class="on" data-filter="all">Todos</button>
+        <button data-filter="ground">Térreo</button>
+        <button data-filter="upper">Superior</button>
+        <button data-filter="site">Exterior</button>
+      </div>
+      <div class="room-grid" id="room-grid"></div>
+    </section>
+
+    <!-- PAVIMENTOS -->
+    <section class="floors" id="pavimentos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pavimentos</p>
+          <h2>A planta, sem a laje.</h2>
+        </div>
+        <div class="floor-grid">
+          <figure class="reveal">
+            <img src="assets/shots/planta-terreo.jpg" alt="Térreo da Residência Kiver em corte, visto de cima" loading="lazy">
+            <figcaption>
+              <h3>Térreo <small>+0,30</small></h3>
+              <p>Salão e cozinha no vão de 5,00 m junto ao vidro; suíte, escritório e banho 2 no vão do meio; closet, banho da suíte e a escada caracol ao fundo.</p>
+            </figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/shots/planta-superior.jpg" alt="Pavimento superior da Residência Kiver visto de cima" loading="lazy">
+            <figcaption>
+              <h3>Superior <small>+4,00</small></h3>
+              <p>Os três cômodos infantis no bloco de fundo, o pergolado com cinema no meio e o terraço gramado com braseiro e parede de arte voltados para a rua.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAIS -->
+    <section class="materials wrap" id="materiais">
+      <div class="section-head reveal">
+        <p class="eyebrow dark">Materiais</p>
+        <h2>Uma paleta curta, repetida com calma.</h2>
+        <p>Madeiras quentes, pedra clara e preto fosco. Os mesmos poucos materiais voltam em cada ambiente.</p>
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot wrap">
+    <div class="logo"><small>Residência</small>Kiver</div>
+    <p>Estudo volumétrico baseado na planta do Walk-through (14ª passada, dez/2026). Medidas aproximadas; o mobiliário é proposta. As imagens desta página foram geradas a partir do próprio modelo 3D.</p>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>

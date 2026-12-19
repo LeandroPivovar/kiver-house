@@ -1,0 +1,3 @@
+Visualizador do GLB (antiga página modelo.html), tirado do site em 18/12/2026 a pedido do cliente:
+o site passou a ter uma única experiência 3D (experiencia.html).
+Para usar de novo: devolver modelo.html e modelo.css à raiz do projeto e modelo.js a js/.
