@@ -123,3 +123,18 @@ body.walking #app canvas:active { cursor: grabbing; }
 /* aberta pela landing em tela cheia: o botão Fechar fica no canto superior direito */
 body.embedded .note { display: none; }
 @media (max-width: 700px) { body.embedded .brand { display: none; } }
+
+/* Celular deitado e telas baixas: barra numa linha só, sem o cartão de ajuda, painéis cabendo na altura */
+@media (max-height: 500px) {
+  .bar { bottom: max(8px, env(safe-area-inset-bottom)); gap: 6px; flex-wrap: nowrap; max-width: calc(100vw - 16px); }
+  .seg { padding: 3px; }
+  .seg button { padding: 6px 10px; font-size: 12.5px; }
+  .help, .note { display: none; }
+  .brand { top: 10px; left: max(14px, env(safe-area-inset-left)); }
+  .brand h1 { font-size: 26px; }
+  .brand p, .brand small { display: none; }
+  .rooms { bottom: 54px; grid-template-columns: repeat(4, auto); max-height: calc(100vh - 70px); overflow: auto; }
+  .rooms button { padding: 5px 10px; font-size: 12.5px; }
+  .panel { top: 8px; bottom: 54px; }
+  .caption { bottom: 54px; padding: 12px 16px 10px; }
+}

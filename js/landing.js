@@ -95,22 +95,30 @@ function open3d(e) {
   f.allow = 'fullscreen; accelerometer; gyroscope';
   f.addEventListener('load', () => { v3d?.classList.add('live'); f.focus(); });
   v3d.prepend(f);
-  $('.v3d-close', v3d).addEventListener('click', () => history.state?.v3d ? history.back() : close3d());
+  $('.v3d-close', v3d).addEventListener('click', () => fechar3d());
   document.body.append(v3d);
   document.documentElement.classList.add('v3d-open');
+  // Tela cheia de verdade (esconde a barra do navegador) onde o aparelho permite; no iPhone, que não permite,
+  // a camada já cobre a tela inteira. Precisa ser chamado aqui, direto no clique.
+  const req = v3d.requestFullscreen || v3d.webkitRequestFullscreen;
+  if (req) { try { const p = req.call(v3d, { navigationUI: 'hide' }); p?.catch?.(() => {}); } catch { /* sem tela cheia: segue na camada */ } }
   history.pushState({ v3d: 1 }, '', '#3d');
 }
 function close3d() {
   if (!v3d) return;
+  if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
   v3d.remove(); v3d = null; // tirar o iframe libera a placa de vídeo e a memória
   document.documentElement.classList.remove('v3d-open');
   if (location.hash === '#3d') history.replaceState(null, '', location.pathname + location.search);
   lastFocus?.focus?.({ preventScroll: true });
 }
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fechar3d = () => (history.state?.v3d ? history.back() : close3d());
+// Se a pessoa sair da tela cheia (Esc), o 3D continua aberto na janela; fecha só pelo botão Fechar
 $$('[data-open3d]').forEach((b) => b.addEventListener('click', open3d));
 addEventListener('popstate', () => { if (v3d) close3d(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') history.state?.v3d ? history.back() : close3d(); });
-addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'kiver:fechar') history.state?.v3d ? history.back() : close3d(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && v3d) fechar3d(); });
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'kiver:fechar' && v3d) fechar3d(); });
 if (location.hash === '#3d') history.replaceState(null, '', location.pathname + location.search);
 
 // Animações contínuas (faixa e hero) só rodam quando estão na tela
