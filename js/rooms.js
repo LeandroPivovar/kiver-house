@@ -102,7 +102,7 @@ export const ROOMS = [
   },
   {
     id: 'fundos', n: '6', name: 'Fundos', tag: 'Projeto 6 de 8 · Fundos', level: 'site',
-    lead: 'Mesa e grill do lado do escritório, o ofurô no canto, e uma lavanderia que passa por aparador.',
+    lead: 'Área de churrasco com mesa e grill, jacuzzi e zona de spa no canto, e uma lavanderia que passa por aparador.',
     label: [3.4, 1.4, -2.0],
     view: { pos: [7.0, 6.5, -12.5], target: [2.6, 0.6, -2.2], floors: 'completo' },
     walk: { pos: [3.2, -0.3, -4.2], yaw: Math.PI + 0.25 },
@@ -110,10 +110,10 @@ export const ROOMS = [
     palette: [['Branco gelo', '#ecebe6'], ['Piso externo claro', '#d8d2c6'], ['Cedro escuro', '#5c2f22'], ['Lastra travertino', '#dccbb0'], ['Verde', '#4f7a32']],
     items: [
       'Cobertura sobre escritório, lavanderia e grill: pronta, com calhas',
-      'Ofurô ~2,0 × 2,0 m no canto noroeste, com a água acesa por dentro',
+      'Jacuzzi ~2,0 × 2,0 m no canto noroeste, com a água acesa por dentro: a zona de spa',
       'Bancada do grill 1,45 m em cedro e pedra, com cuba; kamado ao lado',
       'Lavanderia de serviço de 2,30 m sob a janela do closet, gêmea do grill',
-      'Jabuticabeira iluminada de baixo, pitangueira e arecas atrás do ofurô',
+      'Jabuticabeira iluminada de baixo, pitangueira e arecas atrás da jacuzzi',
     ],
   },
   {
@@ -193,7 +193,7 @@ export const ROOMS = [
       'Faixa oeste de 2 m: deck, depois pisantes entre meios-fios até os fundos',
       'Onze podocarpos a 0,80 m na divisa com o lote 40 (também seu)',
       'Luzes de caminho a cada 2–3 m, árvores iluminadas de baixo, tudo a 2700 K',
-      'Uma câmera em cada canto, pequena e preta',
+      'Câmeras Intelbras em cada canto, pequenas e pretas, com transmissão ao vivo 24 horas',
     ],
   },
 ];

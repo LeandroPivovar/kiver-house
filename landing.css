@@ -298,3 +298,15 @@ html.v3d-open, html.v3d-open body { overflow: hidden; }
   .hero-cta .btn { width: auto; min-height: 46px; }
   .scroll-hint { display: none; }
 }
+
+/* Diferenciais */
+.specs { padding: 110px 0 100px; background: var(--paper-2); }
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.spec { background: var(--paper); border-radius: var(--r); padding: 30px 28px 26px; box-shadow: 0 1px 0 var(--line); }
+.spec h3 { font-size: 28px; margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.spec li { display: grid; gap: 3px; padding-left: 18px; border-left: 2px solid var(--brass); }
+.spec b { font-weight: 600; font-size: 15px; }
+.spec span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (max-width: 980px) { .spec-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .specs { padding: 84px 0 76px; } .spec-grid { grid-template-columns: 1fr; gap: 16px; } .spec { padding: 24px 22px 20px; } .spec h3 { font-size: 25px; } }
