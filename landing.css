@@ -96,18 +96,6 @@ h3 { font-size: 26px; line-height: 1.15; }
 .features li { display: grid; gap: 3px; padding-left: 20px; border-left: 2px solid var(--brass); }
 .features b { font-weight: 600; font-size: 15px; }
 .features span { color: rgba(244,241,234,.66); font-size: 14px; }
-.embed { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-.embed img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); transition: transform .8s, filter .5s; }
-.x3d .embed { margin-top: 56px; aspect-ratio: auto; height: min(78vh, 760px); }
-.embed .embed-load { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; color: var(--paper); font-size: 15px; letter-spacing: .04em; background: radial-gradient(ellipse at center, rgba(14,12,10,.55), rgba(14,12,10,.2) 75%); }
-.embed iframe { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
-.embed.live iframe { opacity: 1; }
-.embed-tip { margin: 14px 0 0; font-size: 13px; color: rgba(244,241,234,.6); text-align: center; }
-@media (pointer: coarse) { .x3d .embed { height: 62vh; } }
-.embed-cta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: radial-gradient(ellipse at center, rgba(14,12,10,.55), rgba(14,12,10,.15) 75%); }
-.embed-cta .link-light { color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
-.embed iframe { width: 100%; height: 100%; border: 0; display: block; }
-.embed-full { position: absolute; right: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(20,18,15,.6); color: var(--paper); font-size: 12px; text-decoration: none; }
 
 /* Um dia na casa */
 .day { padding: 120px 0 100px; background: var(--paper-2); }
@@ -246,3 +234,34 @@ h3 { font-size: 26px; line-height: 1.15; }
 .x3d .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 @media (max-width: 980px) { .x3d .features { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .x3d .features { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Experiência 3D: capa clicável; o 3D só carrega ao clicar e abre em tela cheia */
+.embed { position: relative; display: block; width: 100%; margin-top: 56px; padding: 0; border: 0; aspect-ratio: 16 / 9; max-height: 78vh; border-radius: var(--r); overflow: hidden; background: #0d0c0a; box-shadow: 0 30px 80px rgba(0,0,0,.45); cursor: pointer; font: inherit; color: var(--paper); }
+.embed img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .4s; }
+.embed:hover img, .embed:focus-visible img { transform: scale(1.03); filter: brightness(.88); }
+.embed:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+.embed-cta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 20px; background: radial-gradient(ellipse at center, rgba(14,12,10,.55), rgba(14,12,10,.1) 70%); }
+.embed-cta b { font: 400 clamp(28px, 3.6vw, 44px)/1.05 var(--serif); }
+.embed-cta small { font-size: 13px; letter-spacing: .03em; color: rgba(244,241,234,.78); }
+.play { width: 78px; height: 78px; border-radius: 50%; background: rgba(244,241,234,.95); box-shadow: 0 10px 30px rgba(0,0,0,.35); position: relative; transition: transform .3s; margin-bottom: 6px; }
+.play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent var(--night); }
+.embed:hover .play { transform: scale(1.08); }
+@media (max-width: 700px) { .embed { aspect-ratio: 4 / 5; max-height: 70vh; margin-top: 40px; } .play { width: 64px; height: 64px; } .play::after { left: 25px; top: 19px; border-width: 13px 0 13px 20px; } }
+
+.v3d { position: fixed; inset: 0; z-index: 100; background: #0d0c0a; }
+.v3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .5s; }
+.v3d.live iframe { opacity: 1; }
+.v3d-load { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 16px; color: rgba(244,241,234,.8); font-size: 15px; letter-spacing: .04em; }
+.v3d-load span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(244,241,234,.2); border-top-color: var(--brass); animation: spin 1s linear infinite; }
+.v3d.live .v3d-load { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.v3d-close { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid rgba(244,241,234,.25); border-radius: 999px; background: rgba(20,18,15,.72); color: var(--paper); font: 500 14px/1 var(--sans); cursor: pointer; backdrop-filter: blur(8px); }
+.v3d-close:hover { background: rgba(20,18,15,.9); }
+html.v3d-open, html.v3d-open body { overflow: hidden; }
+
+/* Desempenho: animações contínuas param fora da tela */
+.reel.off .reel-track, .hero.off .hero-img { animation-play-state: paused; }
+.embed img { filter: brightness(.62) saturate(.9); }
+.embed:hover img, .embed:focus-visible img { filter: brightness(.72) saturate(.95); }
+.embed-cta { background: radial-gradient(ellipse 60% 55% at center, rgba(14,12,10,.72), rgba(14,12,10,.18) 100%); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.embed-cta small { color: rgba(244,241,234,.9); }

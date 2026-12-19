@@ -22,7 +22,7 @@ const REEL = [
 ];
 const card = ([img, name, room]) => `
   <div class="reel-card">
-    <img src="assets/real/${img}.jpg" alt="${name}" loading="lazy" decoding="async">
+    <img src="assets/web/${img}.webp" width="720" height="540" alt="${name}" loading="lazy" decoding="async">
     <span>${name}</span>
   </div>`;
 // a lista vai duplicada para o laço ficar contínuo (a animação anda exatamente metade da faixa)
@@ -33,7 +33,7 @@ $('#reel').innerHTML = reelHtml + reelHtml;
 const track = $('#day-track');
 track.innerHTML = TOUR.map((s, i) => `
   <div class="moment">
-    <div class="m-img"><img src="assets/shots/tour-${i}.jpg" alt="${s.title}" loading="lazy"></div>
+    <div class="m-img"><img src="assets/web/tour-${i}.webp" width="800" height="533" alt="${s.title}" loading="lazy" decoding="async"></div>
     <div class="m-body">
       <span class="m-time ${s.night ? 'night' : 'day'}">${s.t}</span>
       <h3>${s.title}</h3>
@@ -49,7 +49,7 @@ $$('[data-scroll]').forEach((b) => b.addEventListener('click', () => {
 const grid = $('#room-grid');
 grid.innerHTML = ROOMS.map((r) => `
   <div class="room reveal" data-level="${r.level}">
-    <div class="r-img"><img src="assets/shots/room-${r.id}.jpg" alt="${r.name} em 3D" loading="lazy"><span class="r-n">${r.n}</span></div>
+    <div class="r-img"><img src="assets/web/room-${r.id}.webp" width="800" height="533" alt="${r.name} em 3D" loading="lazy" decoding="async"><span class="r-n">${r.n}</span></div>
     <div class="r-body">
       <small>${LEVEL[r.level]} · ${r.tag.split('·').pop().trim()}</small>
       <h3>${r.name}</h3>
@@ -81,18 +81,41 @@ const SW = [
 $('#swatches').innerHTML = SW.map(([n, c, u]) => `
   <div class="sw reveal"><i style="background:${c}"></i><b>${n}</b><span>${u}</span><code>${c}</code></div>`).join('');
 
-// A experiência 3D roda dentro da página: carrega sozinha quando a seção se aproxima da tela
-const embed = $('#embed');
-const eio = new IntersectionObserver((entries) => {
-  if (!entries.some((e) => e.isIntersecting)) return;
-  eio.disconnect();
+// Experiência 3D: nada do 3D é baixado até a pessoa clicar. Ao clicar, abre em tela cheia sobre a página.
+let v3d = null, lastFocus = null;
+function open3d(e) {
+  e?.preventDefault();
+  if (v3d) return;
+  lastFocus = document.activeElement;
+  v3d = document.createElement('div');
+  v3d.className = 'v3d'; v3d.setAttribute('role', 'dialog'); v3d.setAttribute('aria-modal', 'true'); v3d.setAttribute('aria-label', 'Residência Kiver em 3D');
+  v3d.innerHTML = '<p class="v3d-load"><span></span>Carregando a casa em 3D…</p><button class="v3d-close" type="button" aria-label="Fechar o 3D">Fechar <b aria-hidden="true">✕</b></button>';
   const f = document.createElement('iframe');
   f.src = 'experiencia.html'; f.title = 'Residência Kiver em 3D';
   f.allow = 'fullscreen; accelerometer; gyroscope';
-  f.addEventListener('load', () => embed.classList.add('live'));
-  embed.appendChild(f);
-}, { rootMargin: '300px 0px' });
-eio.observe(embed);
+  f.addEventListener('load', () => { v3d?.classList.add('live'); f.focus(); });
+  v3d.prepend(f);
+  $('.v3d-close', v3d).addEventListener('click', () => history.state?.v3d ? history.back() : close3d());
+  document.body.append(v3d);
+  document.documentElement.classList.add('v3d-open');
+  history.pushState({ v3d: 1 }, '', '#3d');
+}
+function close3d() {
+  if (!v3d) return;
+  v3d.remove(); v3d = null; // tirar o iframe libera a placa de vídeo e a memória
+  document.documentElement.classList.remove('v3d-open');
+  if (location.hash === '#3d') history.replaceState(null, '', location.pathname + location.search);
+  lastFocus?.focus?.({ preventScroll: true });
+}
+$$('[data-open3d]').forEach((b) => b.addEventListener('click', open3d));
+addEventListener('popstate', () => { if (v3d) close3d(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') history.state?.v3d ? history.back() : close3d(); });
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'kiver:fechar') history.state?.v3d ? history.back() : close3d(); });
+if (location.hash === '#3d') history.replaceState(null, '', location.pathname + location.search);
+
+// Animações contínuas (faixa e hero) só rodam quando estão na tela
+const pio = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)));
+$$('.reel, .hero').forEach((el) => pio.observe(el));
 
 // Revelar ao rolar
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {

@@ -17,7 +17,12 @@ const $ = (s) => document.querySelector(s);
 const app = $('#app');
 const EMBED = window.self !== window.top;
 if (EMBED) document.body.classList.add('embedded');
-if (EMBED) addEventListener('wheel', (e) => { controls.enableZoom = e.ctrlKey || e.metaKey; }, { capture: true, passive: true });
+// Aberta em tela cheia pela landing: o logo e o Esc fecham o 3D e voltam para a página
+if (EMBED) {
+  const fechar = () => parent.postMessage('kiver:fechar', location.origin);
+  document.querySelector('.brand')?.addEventListener('click', (e) => { e.preventDefault(); fechar(); });
+  window.__fecharEmbed = fechar;
+}
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -308,7 +313,7 @@ async function setGyro(on) {
 }
 $('#w-gyro').addEventListener('click', () => setGyro(!gyro.on));
 renderer.domElement.addEventListener('wheel', (e) => {
-  if (state.mode !== 'walk' || (EMBED && !e.ctrlKey && !e.metaKey)) return;
+  if (state.mode !== 'walk' || false) return;
   e.preventDefault();
   camera.fov = clamp(camera.fov + Math.sign(e.deltaY) * 4, 35, 90); camera.updateProjectionMatrix();
 }, { passive: false });
@@ -336,7 +341,11 @@ addEventListener('keydown', (e) => {
     walk.keys.add(e.code);
     if (e.code === 'Escape') exitWalk();
     if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
-  } else if (e.code === 'Escape') { panel.classList.remove('open'); if (state.tour) stopTour(); }
+  } else if (e.code === 'Escape') {
+    // Esc fecha primeiro o que estiver aberto; sem nada aberto, fecha o 3D e volta para a landing
+    if (!panel.classList.contains('open') && !state.tour && !document.fullscreenElement) window.__fecharEmbed?.();
+    panel.classList.remove('open'); if (state.tour) stopTour();
+  }
   if (e.code === 'KeyN') setNight(!state.night);
 });
 addEventListener('keyup', (e) => walk.keys.delete(e.code));

@@ -12,8 +12,9 @@
   <meta property="og:image" content="assets/real/fachada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/real/fachada.jpg">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap"></noscript>
+  <link rel="preload" as="image" imagesrcset="assets/web/fachada-720.webp 720w, assets/web/fachada-1152.webp 1152w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -32,7 +33,7 @@
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="hero-photo">
-        <img class="hero-img" src="assets/real/fachada.jpg" alt="Fachada da Residência Kiver: volume branco, parede de trepadeira, porta preta com linhas de latão e a caixa de luz com pássaros no terraço">
+        <img class="hero-img" src="assets/web/fachada-1152.webp" srcset="assets/web/fachada-720.webp 720w, assets/web/fachada-1152.webp 1152w" sizes="100vw" width="1152" height="864" fetchpriority="high" decoding="async" alt="Fachada da Residência Kiver: volume branco, parede de trepadeira, porta preta com linhas de latão e a caixa de luz com pássaros no terraço">
         <div class="hero-shade"></div>
       </div>
       <div class="hero-inner">
@@ -40,7 +41,7 @@
         <h1>Uma casa que<br><em>acende ao anoitecer.</em></h1>
         <p class="hero-lead">Oito metros de frente, três vãos e um gramado no céu. Explore o projeto em 3D, ambiente por ambiente, de dia e à noite.</p>
         <div class="hero-cta">
-          <a class="btn btn-light btn-lg" href="#experiencia">Ver a casa em 3D</a>
+          <a class="btn btn-light btn-lg" href="#experiencia" data-open3d>Ver a casa em 3D</a>
         </div>
       </div>
       <p class="hero-credit">Imagens ilustrativas do projeto</p>
@@ -86,11 +87,10 @@
         </div>
       </div>
       <div class="wrap">
-        <div class="embed" id="embed">
-          <img src="assets/shots/maquete.jpg" alt="Maquete 3D da Residência Kiver vista de cima" loading="lazy">
-          <p class="embed-load">Carregando a casa em 3D…</p>
-        </div>
-        <p class="embed-tip">Arraste para girar · Ctrl + rolar (ou pinça) para aproximar · toque nos números para abrir cada ambiente</p>
+        <button class="embed" type="button" data-open3d>
+          <img src="assets/web/maquete-1600.webp" srcset="assets/web/maquete-900.webp 900w, assets/web/maquete-1600.webp 1600w" sizes="(max-width: 1248px) calc(100vw - 48px), 1200px" width="1600" height="1000" loading="lazy" decoding="async" alt="Maquete 3D da Residência Kiver vista de cima">
+          <span class="embed-cta"><span class="play" aria-hidden="true"></span><b>Abrir a casa em 3D</b><small>Carrega só quando você clicar · abre em tela cheia</small></span>
+        </button>
       </div>
     </section>
 
@@ -132,14 +132,14 @@
         </div>
         <div class="floor-grid">
           <figure class="reveal">
-            <img src="assets/shots/planta-terreo.jpg" alt="Térreo da Residência Kiver em corte, visto de cima" loading="lazy">
+            <img src="assets/web/planta-terreo.webp" width="1200" height="750" decoding="async" alt="Térreo da Residência Kiver em corte, visto de cima" loading="lazy">
             <figcaption>
               <h3>Térreo <small>+0,30</small></h3>
               <p>Salão e cozinha no vão de 5,00 m junto ao vidro; suíte, escritório e banho 2 no vão do meio; closet, banho da suíte e a escada caracol ao fundo.</p>
             </figcaption>
           </figure>
           <figure class="reveal">
-            <img src="assets/shots/planta-superior.jpg" alt="Pavimento superior da Residência Kiver visto de cima" loading="lazy">
+            <img src="assets/web/planta-superior.webp" width="1200" height="750" decoding="async" alt="Pavimento superior da Residência Kiver visto de cima" loading="lazy">
             <figcaption>
               <h3>Superior <small>+4,00</small></h3>
               <p>Os três cômodos infantis no bloco de fundo, o pergolado com cinema no meio e o terraço gramado com braseiro e parede de arte voltados para a rua.</p>

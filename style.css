@@ -120,5 +120,6 @@ body.walking #app canvas:active { cursor: grabbing; }
 }
 
 /* Dentro da landing (iframe) */
-body.embedded .help, body.embedded .note { display: none; }
-body.embedded .brand h1 { font-size: 30px; }
+/* aberta pela landing em tela cheia: o botão Fechar fica no canto superior direito */
+body.embedded .note { display: none; }
+@media (max-width: 700px) { body.embedded .brand { display: none; } }
