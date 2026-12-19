@@ -89,7 +89,7 @@ function open3d(e) {
   lastFocus = document.activeElement;
   v3d = document.createElement('div');
   v3d.className = 'v3d'; v3d.setAttribute('role', 'dialog'); v3d.setAttribute('aria-modal', 'true'); v3d.setAttribute('aria-label', 'Residência Kiver em 3D');
-  v3d.innerHTML = '<p class="v3d-load"><span></span>Carregando a casa em 3D…</p><button class="v3d-close" type="button" aria-label="Fechar o 3D">Fechar <b aria-hidden="true">✕</b></button>';
+  v3d.innerHTML = '<p class="v3d-load"><span></span>Carregando a casa em 3D…</p><div class="v3d-top">' + (document.querySelector('.wa-float')?.outerHTML.replace('wa-float', 'v3d-wa') || '') + '<button class="v3d-close" type="button" aria-label="Fechar o 3D">Fechar <b aria-hidden="true">✕</b></button></div>';
   const f = document.createElement('iframe');
   f.src = 'experiencia.html'; f.title = 'Residência Kiver em 3D';
   f.allow = 'fullscreen; accelerometer; gyroscope';
@@ -120,6 +120,11 @@ addEventListener('popstate', () => { if (v3d) close3d(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && v3d) fechar3d(); });
 addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'kiver:fechar' && v3d) fechar3d(); });
 if (location.hash === '#3d') history.replaceState(null, '', location.pathname + location.search);
+
+// Botão flutuante do WhatsApp: aparece depois do hero (lá já tem o botão) e some perto da seção de visita
+const waf = $('.wa-float');
+const wio = new IntersectionObserver((entries) => entries.forEach((e) => { waf.dataset[e.target.id === 'visita' ? 'v' : 'h'] = e.isIntersecting ? '1' : ''; waf.classList.toggle('show', !waf.dataset.h && !waf.dataset.v); }));
+[$('#hero'), $('#visita')].forEach((el) => wio.observe(el));
 
 // Animações contínuas (faixa e hero) só rodam quando estão na tela
 const pio = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)));

@@ -310,3 +310,42 @@ html.v3d-open, html.v3d-open body { overflow: hidden; }
 .spec span { color: var(--muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 980px) { .spec-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .specs { padding: 84px 0 76px; } .spec-grid { grid-template-columns: 1fr; gap: 16px; } .spec { padding: 24px 22px 20px; } .spec h3 { font-size: 25px; } }
+
+/* WhatsApp: agendamento de visita */
+.ico-wa { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.btn-wa { background: #1f8f55; color: #fff; }
+.btn-wa:hover { background: #18784a; }
+.btn-lg .ico-wa { width: 20px; height: 20px; }
+.nav-wa { margin-left: 4px; padding: 9px 16px; }
+.nav nav + .nav-wa { margin-left: 0; }
+.hero-cta .btn-ghost { gap: 10px; }
+
+.visit { background: var(--night); color: var(--paper); padding: 110px 0 120px; text-align: center; }
+.visit-in { max-width: 720px; display: grid; justify-items: center; }
+.visit h2 { margin: 0 0 16px; }
+.visit-in > p:not(.eyebrow) { color: rgba(244,241,234,.75); font-size: 17px; margin: 0 0 30px; max-width: 520px; }
+.visit .visit-num { margin: 18px 0 0 !important; font-size: 14px !important; color: rgba(244,241,234,.6) !important; }
+.visit-num a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(244,241,234,.3); }
+
+.wa-float { position: fixed; z-index: 30; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; height: 52px; border-radius: 999px; background: #1f8f55; color: #fff; font: 600 14px/1 var(--sans); text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.28); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s; }
+.wa-float .ico-wa { width: 22px; height: 22px; }
+.wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
+.wa-float:hover { background: #18784a; }
+html.v3d-open .wa-float { display: none; }
+
+.v3d-top { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+.v3d-top .v3d-close { position: static; }
+.v3d-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px; background: #1f8f55; color: #fff; font: 600 14px/1 var(--sans); text-decoration: none; }
+.v3d-wa:hover { background: #18784a; }
+
+@media (max-width: 900px) { .nav-wa { margin-left: auto; } }
+@media (max-width: 700px) {
+  .nav-wa { padding: 8px 13px; font-size: 13px; }
+  .wa-float { width: 54px; height: 54px; padding: 0; justify-content: center; }
+  .wa-float span { display: none; }
+  .wa-float .ico-wa { width: 26px; height: 26px; }
+  .visit { padding: 84px 0 96px; }
+  .visit .btn-lg { width: 100%; justify-content: center; white-space: normal; text-align: center; line-height: 1.25; }
+}
+@media (max-width: 420px) { .v3d-wa span { display: none; } .v3d-wa { width: 44px; padding: 0; justify-content: center; } }
+@media (max-width: 360px) { .nav-wa span { display: none; } .nav-wa::after { content: "Visita"; } }
